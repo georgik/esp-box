@@ -30,8 +30,6 @@ void app_main(void)
 
     touch_sensor_init();
 
-    touch_element_start();
-
     bsp_i2c_init();
 
     /* Initialize display and LVGL */

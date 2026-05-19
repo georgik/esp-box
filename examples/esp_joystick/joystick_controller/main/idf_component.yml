@@ -5,8 +5,8 @@ dependencies:
     version: "^8"
     public: true
   espressif/esp-now: "^2.4.0"
-  espressif/esp-box-3: "^3.0.0"
+  espressif/esp-box-3: "^3.2.0"
   espressif/button: "^4"
   espressif/esp_lcd_ili9341: "^2"
   espressif/esp_tinyusb: "^1.1"
-  idf: ">=5.1"
+  idf: ">=6.1"

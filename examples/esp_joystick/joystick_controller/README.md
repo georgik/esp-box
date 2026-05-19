@@ -23,9 +23,46 @@ This guide includes the following sections:
 
 ## Requirements
 
-- ESP-IDF v5.5
+- ESP-IDF v6.1 or later
 - ESP32-S3-BOX-3 development board
 - JoyStick controller hardware
+
+## ESP-IDF 6.1 Migration Notes
+
+### Disabled Features
+
+The following features were disabled during migration from ESP-IDF 5.5 to 6.1:
+
+**Touch Element Library (built-in touch sensors)**
+- Removed: `touch_element` library no longer exists in ESP-IDF 6.1
+- Impact: Built-in ESP32-S3 touch sensor functionality disabled
+- Alternative: LCD touch panel (GT911/TT21100) still works via `esp_lvgl_port`
+- File: `main/app/app_touch.c` (stub implementation)
+- To restore: Migrate to `esp_driver_touch_sens` API (requires hardware-specific implementation)
+
+**ESP-NOW Security (encryption)**
+- Removed: Protocomm security1 (deprecated) incompatible with security2
+- Impact: ESP-NOW communication unencrypted
+- Files: `managed_components/espressif__esp-now/src/security/`
+- To restore: Upgrade esp-now component to version supporting security2, or implement custom encryption
+
+### Component Upgrades
+
+Updated dependencies in `main/idf_component.yml`:
+- `espressif/esp-box-3`: ^1.1.2 → ^3.2.0
+- `espressif/button`: ^3.1.3 → ^4
+- `espressif/esp_lcd_ili9341`: ^2
+- `idf` requirement: ">=6.1"
+
+### Code Changes
+
+**Button API v4 migration**
+- `main/app/app_button.c`: Updated callback signature for button v4
+- Added `event_args` parameter to `iot_button_register_cb()` calls
+
+**I2C driver**
+- Fixed through esp-box-3 upgrade (uses new `driver/i2c_master.h`)
+- No direct code changes required
 
 ## Project Overview
 
